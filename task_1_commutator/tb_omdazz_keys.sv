@@ -6,10 +6,10 @@ module tb_omdazz_keys;
     reg [1:0] keys=2'b11;
     wire net_clk,slave_clk,slave_export;
     assign #2 slave_clk=net_clk;
-    omdazz_network_top #(.CLOCK_MASTER(1),.DEBOUNCE_CYCLES(8)) master (
+    omdazz_network_top #(.CLOCK_MASTER(1),.CLOCK_DIVIDE(10),.ENABLE_CLOCK_DIVIDER(1),.DEBOUNCE_CYCLES(8)) master (
         .CLK(clk),.RESET(reset_n),.NET_CLK_IN(1'b0),.NET_CLK_OUT(net_clk),
         .KEY(keys),.SW(2'b11),.DATA_IN(3'b0),.DATA_OUT(),.LED(),.DIG(),.SEG());
-    omdazz_network_top #(.CLOCK_MASTER(0),.DEBOUNCE_CYCLES(8)) slave (
+    omdazz_network_top #(.CLOCK_MASTER(0),.CLOCK_DIVIDE(10),.ENABLE_CLOCK_DIVIDER(1),.DEBOUNCE_CYCLES(8)) slave (
         .CLK(other_clk),.RESET(reset_n),.NET_CLK_IN(slave_clk),.NET_CLK_OUT(slave_export),
         .KEY(keys),.SW(2'b11),.DATA_IN(3'b0),.DATA_OUT(),.LED(),.DIG(),.SEG());
     task automatic tick(input integer n);repeat(n) @(negedge net_clk);#3;endtask

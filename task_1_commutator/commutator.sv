@@ -1,6 +1,7 @@
 module commutator #(
     parameter int CLK_MHZ = 50,
-    parameter int DEBOUNCE_CYCLES = CLK_MHZ * 20_000
+    parameter int DEBOUNCE_CYCLES = CLK_MHZ * 20_000,
+    parameter bit ENABLE_DISPLAY = 1'b1
 ) (
     input  logic       clk,
     input  logic       rst,
@@ -10,7 +11,8 @@ module commutator #(
     
     output logic [2:0] data_out,
     output logic [7:0] abcdefgh,
-    output wire  [3:0] digit
+    output wire  [3:0] digit,
+    output wire [15:0] display_value_out
 );
     typedef enum logic [4:0] {
         IDLE       = 5'd0,
@@ -176,6 +178,8 @@ module commutator #(
         endcase
     end
 
+    assign display_value_out = display_number;
+    generate if (ENABLE_DISPLAY) begin : g_display
     seven_seg_disp #(.w_digit(4), .clk_mhz(CLK_MHZ)) display (
         .clk(clk),
         .rst(rst),
@@ -184,6 +188,10 @@ module commutator #(
         .abcdefgh(abcdefgh),
         .digit(digit)
     );
+    end else begin : g_no_display
+        assign abcdefgh = 8'hff;
+        assign digit = 4'hf;
+    end endgenerate
 
     txrx #(
         .CLK_MHZ(CLK_MHZ),

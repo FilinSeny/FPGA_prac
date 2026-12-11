@@ -113,6 +113,7 @@ module txrx #(
 
     wire [MSG_SIZE-1:0] rx_packet [0:2];
     wire rx_valid [0:2], rx_ready [0:2];
+    wire rx_frame_ok [0:2];
     wire [MSG_SIZE-1:0] rx_head [0:2];
     wire rx_full [0:2], rx_empty [0:2];
     logic rx_pop [0:2];
@@ -137,14 +138,22 @@ module txrx #(
             .packet(rx_packet[p])
         );
 
-        assign rx_ready[p] = allow_new_tx && !rx_full[p];
+        // Validate raw received bits BEFORE normalization and RX FIFO storage.
+        // Frame: 110 | SRC[1:0] | 0 | DST[1:0] | DATA[1:0] | 10.
+        assign rx_frame_ok[p] =
+            (rx_packet[p][MSG_SIZE-1 -: 3] == 3'b110) &&
+            (rx_packet[p][MSG_SIZE-6] == 1'b0) &&
+            (rx_packet[p][1:0] == 2'b10);
+        // Consume malformed frames even if the FIFO is full; valid frames
+        // retain the original backpressure behavior.
+        assign rx_ready[p] = allow_new_tx && (!rx_frame_ok[p] || !rx_full[p]);
         fifo #(
             .width(MSG_SIZE),
             .depth(FIFO_DEPTH))
         u_rx_fifo (
             .clk(clk),
             .rst(rx_rst),
-            .push(rx_valid[p] && rx_ready[p]),
+            .push(rx_valid[p] && rx_ready[p] && rx_frame_ok[p]),
             .pop(rx_pop[p]),
             .write_data(rx_packet[p]),
             .read_data(rx_head[p]),

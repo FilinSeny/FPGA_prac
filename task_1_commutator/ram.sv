@@ -21,7 +21,8 @@ module ram #(
         $readmemh("../data/config.mem", config_mem);
     end
 
-    assign loopback = config_mem[0];
+    // Evaluate the one-word config ROM after time-zero $readmemh (Icarus).
+    always_comb loopback = config_mem[0];
 
     // Routing table: logical addresses 0..RAM_DEPTH-1
     logic [ADDR_WIDTH-1:0] ram [0:RAM_DEPTH-1];

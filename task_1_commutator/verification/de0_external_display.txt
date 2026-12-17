@@ -1,0 +1,10 @@
+PASS: 23/23 current simulation cases, including address 1/2/3 self-packets.
+PASS: DE0-Nano bringup numerical scan 8888/1234, walking every segment/digit,
+      switch freeze, key LEDs, independent heartbeat, startup/reset blanking.
+PASS: external display adapter for all four polarity combinations.
+PASS: DE0 standalone controls and common-cathode scan, network wrapper controls.
+PASS: master/slave SDC scope smoke tests with mocked APIs (not real STA).
+PASS: source paths and non-overlapping pin locations for four DE0 revisions.
+No Quartus executable or physical board available here.
+Indicator marking FYQ 284 AHR 11 1512 not conclusively identified.
+Wiring assumes verified Foryard FYQ-2841A common-cathode bare display.

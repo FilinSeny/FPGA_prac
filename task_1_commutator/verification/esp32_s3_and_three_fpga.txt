@@ -1,0 +1,11 @@
+29/29 default FPGA simulation cases passed (Icarus Verilog 11.0).
+5/5 ESP32/S3 host test executables passed; Arduino APIs mocked.
+8/8 demo_network Python tests passed; Quartus/programmer mocked, never touched hardware.
+Checked actual mixed OMDAZZ/DE0-CV RTL for 1->2->3 and 3->2->1 transit, local delivery,
+manual route modification via buttons, boot routes and restoration after reset.
+Generated per-node QSF references existing absolute RTL paths and separate address/route files.
+Original top-level config.mem and original board projects unchanged by prepare.
+Generated SDC scripts load in a Tcl procedure context and preserve the 5 Hz hardware settings.
+All original board SDC scripts also passed syntax/context smoke tests with mocked APIs.
+No real Quartus synthesis/fitting/STA or target ESP32-S3 compilation performed.
+No physical boards or programmers connected in this environment.

@@ -1,0 +1,118 @@
+﻿ПОДКЛЮЧЕНИЕ И РЕЖИМЫ
+Все пути — от task_1_commutator.
+
+1. ПРОШИВКА
+Открыть QPF → полная компиляция → Programmer → свежий SOF → Program/Configure.
+DE0 диагностика: fpga/de0_nano_bringup/de0_nano_bringup.qpf
+DE0 автономно: fpga/de0_nano_standalone/de0_nano_standalone.qpf
+DE0 сеть: fpga/de0_nano/commutator_network.qpf
+OMDAZZ диагностика: fpga/omdazz_bringup/omdazz_bringup.qpf
+OMDAZZ автономно: OMDAZZ_sintesis/commutator.qpf
+OMDAZZ сеть: fpga/omdazz/commutator_network.qpf
+Сеть: выбрать ревизию commutator_master или commutator_slave.
+DE0 SOF: build/de0_nano_bringup/, build/de0_nano_standalone/, build/de0_nano/.
+OMDAZZ SOF: build/omdazz_bringup/, OMDAZZ_sintesis/output_files/, build/omdazz_network/.
+
+2. DE0-NANO: ВНЕШНИЙ ИНДИКАТОР
+Таблица ТОЛЬКО для подтверждённого FYQ-2841A с общим катодом.
+Маркировка «FYQ 284 AHR 11 1512» точно не идентифицирована: сверить/прозвонить.
+JP1 — GPIO-0; числа JP1 — контакты разъёма, не номера FPGA.
+Каждая сегментная линия: GPIO → отдельный резистор 680 Ом → ножка сегмента.
+Сегмент    JP1    Ножка индикатора
+ a          10     11
+ b           9      7
+ c           8      4
+ d           7      2
+ e           6      1
+ f           5     10
+ g           4      5
+ dp          2      3
+Общий катод каждого разряда → коллектор NPN; эмиттер → GND.
+DIG GPIO → 1 кОм → база; база → 47 кОм → эмиттер. Проверить цоколёвку NPN.
+Разряд              JP1    Общая ножка индикатора
+правый, DIG[0]       13      6
+DIG[1]               14      8
+DIG[2]               15      9
+левый, DIG[3]        16     12
+GND: JP1 контакт 12 или 30. Уровни 3.3 В; 5 В к GPIO не подключать.
+Для этой схемы: SEG_ACTIVE_LOW=0, DIG_ACTIVE_LOW=0.
+
+3. СЕТЬ
+Одна ведущая плата; до трёх ведомых. Земли всех плат соединить.
+NET_CLK_OUT ведущей → NET_CLK_IN каждой ведомой.
+NET_CLK_OUT ведомых не подключать. Выходы такта не объединять.
+DATA_OUT[n] одного узла → DATA_IN[m] другого по выбранной топологии.
+Порт маршрута 1/2/3 соответствует DATA[0]/[1]/[2]; маршрут 0 — нет маршрута.
+DE0, JP2 (GPIO-1):
+такт IN=1; такт OUT=2; DATA_OUT[0..2]=4,5,6; DATA_IN[0..2]=7,8,9; GND=12/30.
+OMDAZZ, номера выводов FPGA (не контактов разъёма):
+такт IN=24; такт OUT=141; DATA_OUT[0..2]=144,3,2; DATA_IN[0..2]=143,142,1.
+Собственный адрес: data/config.mem, одна hex-цифра 1..3; затем пересобрать.
+Адреса узлов должны отличаться. Текущий диапазон 0..3: четырём платам
+нельзя назначить четыре разных ненулевых адреса без расширения адресации.
+
+4. ТАКТ И КНОПКИ
+Standalone: местные 50 МГц, фильтр кнопок 20 мс.
+Сеть: мастер 50 МГц / 10000000 = 5 Гц; ведомые повторно не делят.
+Параметры: rtl/omdazz_wrapper.sv или rtl/de0_nano_wrapper.sv.
+ENABLE_CLOCK_DIVIDER=1; CLOCK_DIVIDE=10000000.
+ENABLE_SHORT_KEY_FILTER=1; SHORT_KEY_CYCLES=4.
+CLOCK_MASTER задаётся ревизией master/slave. После изменения — пересборка.
+При 5 Гц нажатие И отпускание удерживать по 1.5–2 с.
+Индикатор сети сканируется от местных 50 МГц.
+
+5. КОММУТАТОР
+DE0: SW[1:0] — значение 0..3; SW[3]=1 сброс, для работы SW[3]=0.
+OMDAZZ: SW[1:0] активны нулём; RESET нажать и отпустить.
+KEY0 из IDLE → DATA_RW; ещё KEY0 → ввод адреса назначения;
+выставить SW → KEY0 → ввод порта; выставить SW → KEY0 → запись → IDLE.
+Просмотр RAM: IDLE → KEY0 → KEY1; KEY0 листает 0..3 и возвращает в IDLE.
+Приём/передача: IDLE → KEY1 → KEY0.
+В режиме приёма KEY0 → создание пакета: SW=назначение → KEY0;
+SW=данные → KEY0 → отправка. KEY1 в ожидании завершает режим.
+Постоянный LED в standalone допустим: мигание там не предусмотрено.
+
+6. ДИАГНОСТИКА DE0
+SW[3]=0. LED[0] мигает независимо от сброса.
+SW[1:0]=00 → 8888; 01 → 1234; SW[1]=1 → бегущий сегмент.
+SW[2]=1 фиксирует бегущий сегмент. SW[3]=1 гасит индикатор.
+
+7. ПРОВЕРКИ
+Все тесты: python run_tests.py
+Отдельно: python run_tests.py tb_de0_nano_bringup
+После компиляции проверить .pin: назначения должны совпадать, User Assignment=Y.
+Пример:
+python tools/check_pins.py --qsf fpga/de0_nano_bringup/de0_nano_bringup.qsf --pin build/de0_nano_bringup/de0_nano_bringup.pin
+
+8. DE0-CV (TERASIC)
+Диагностика: fpga/de0_cv_bringup/de0_cv_bringup.qpf -> постоянная 8 справа, LEDR0 мигает.
+Standalone: fpga/de0_cv_standalone/de0_cv_standalone.qpf.
+Сеть: fpga/de0_cv/commutator_network.qpf, ревизия commutator_master/slave.
+SOF: build/de0_cv_bringup/, build/de0_cv_standalone/, build/de0_cv/ соответственно.
+HEX3..0 — четыре цифры коммутатора; HEX5/4 выключены. Индикаторы встроенные.
+RESET_N — отдельная кнопка сброса; KEY0/1 — управление, SW[1:0] — двоичный ввод.
+GPIO-0/JP1: CLK IN=1, OUT=2; DATA_OUT[0..2]=4,5,6; DATA_IN[0..2]=7,8,9; GND=12/30.
+Местный CLOCK_50=M9. Параметры такта/кнопок: rtl/de0_cv_wrapper.sv.
+ESP32: GPIO25 -> JP1-1; GPIO26 -> JP1-7; GPIO27 <- JP1-4; общий GND.
+Подробности: README_DE0_CV.md.
+
+9. ESP32 В ОБЩЕМ АРХИВЕ
+Скетч: firmware/esp32/esp32_master_emulator/esp32_master_emulator.ino.
+ESP32 DevKit/WROOM-32, адрес 2; Serial 115200, Newline.
+GPIO25=CLK 5 Гц; GPIO26=TX; GPIO27=RX. Подключать только к slave-плате.
+Serial: send 3 1; raw FFF; bits 110100110110; echo on/off; status; clear; help.
+Инструкция: firmware/esp32/README_RU.txt. Тесты ПК: python run_tests.py --esp32.
+
+10. ESP32-S3 И ПРОШИВКА ТРЁХ FPGA
+S3 GPIO4=CLK, GPIO5=TX, GPIO6=RX. Board=ESP32S3 Dev Module.
+Полное подключение OMDAZZ/DE0-CV: ESP32_S3_WIRING.txt.
+ESP32 заменяет вторую ПЛИС отдельно, не подключается в сеть из трёх FPGA.
+Для сдачи: THREE_FPGA_GUIDE.txt; адреса 1/2/3, node1 master, цепочка 1<->2<->3.
+python tools/demo_network.py prepare --boards omdazz de0_cv de0_cv
+python tools/demo_network.py build
+python tools/demo_network.py cables
+python tools/demo_network.py devices
+python tools/demo_network.py program --node 1 --cable 1
+Повторить program с нужными --node и --cable для остальных плат.
+Точные соединения: build/demo/connections.txt. RESET восстанавливает presets.
+SOF загружается по JTAG до отключения питания. Исходники/общий config не меняются.

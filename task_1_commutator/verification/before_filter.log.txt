@@ -1,0 +1,6 @@
+VCD info: dumpfile tb_txrx_reject_ones.vcd opened for output.
+ERROR: FFF changed storage: valid=1 buffer=dbe; expected valid=0 buffer=000
+PASS positive control: buffer=cb6
+ERROR: FFF changed storage: valid=1 buffer=dbe; expected valid=1 buffer=cb6
+FATAL: /workspace/scratch/507311feda67/revision/FPGA_prac-main/task_1_commutator/tb_txrx_reject_ones.sv:84: FFF REJECTION FAILED: 2 cases
+       Time: 7340000 Scope: tb_txrx_reject_ones

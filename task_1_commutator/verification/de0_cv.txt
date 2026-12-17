@@ -1,0 +1,11 @@
+PASS: tb_de0_cv_hex_adapter — all segment/digit mappings, reset, invalid selection.
+PASS: tb_de0_cv_standalone — keys/reset/SW/LED and native HEX outputs.
+PASS: tb_de0_cv_bringup — constant 8 without clock, LED heartbeat.
+PASS: tb_de0_cv_network — master divider, slave external clock, 3 received packets,
+      buffer overwrites, FFF rejection, independent local display clock.
+PASS: master/slave SDC loaded in global and procedure Tcl contexts (mock APIs).
+PASS: four DE0-CV revisions have unique pin assignments and existing source paths.
+PASS: root --esp32 command, 3/3 host C++ tests; Arduino APIs mocked.
+27/27 FPGA simulations passed using Icarus Verilog 11.0.
+No Quartus executable available: no actual Cyclone V synthesis, fitting or STA run.
+No physical DE0-CV or ESP32 available: pin voltage/timing not measured.

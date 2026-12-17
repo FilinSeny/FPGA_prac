@@ -1,0 +1,3 @@
+PASS: all four master/slave SDC files, both global and procedure loading.
+PASS: simulated bringup heartbeat with asserted RESET and static SW/KEY outputs.
+No actual Quartus compilation or hardware test performed.

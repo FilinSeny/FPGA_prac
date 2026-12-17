@@ -1,0 +1,16 @@
+Fitter Status : Successful - Mon Oct 12 11:28:45 2026
+Quartus Prime Version : 21.1.1 Build 850 06/23/2022 SJ Lite Edition
+Revision Name : commutator
+Top-level Entity Name : commutator
+Family : Cyclone IV E
+Device : EP4CE22F17C6
+Timing Models : Final
+Total logic elements : 249 / 22,320 ( 1 % )
+    Total combinational functions : 240 / 22,320 ( 1 % )
+    Dedicated logic registers : 114 / 22,320 ( < 1 % )
+Total registers : 114
+Total pins : 21 / 154 ( 14 % )
+Total virtual pins : 0
+Total memory bits : 0 / 608,256 ( 0 % )
+Embedded Multiplier 9-bit elements : 0 / 132 ( 0 % )
+Total PLLs : 0 / 4 ( 0 % )

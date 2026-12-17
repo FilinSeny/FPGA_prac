@@ -1,0 +1,571 @@
+Analysis & Synthesis report for commutator
+Mon Oct 12 11:28:38 2026
+Quartus Prime Version 21.1.1 Build 850 06/23/2022 SJ Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Registers Removed During Synthesis
+  9. Removed Registers Triggering Further Register Optimizations
+ 10. General Register Statistics
+ 11. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 12. Parameter Settings for User Entity Instance: Top-level Entity: |commutator
+ 13. Parameter Settings for User Entity Instance: key_handler:buttons
+ 14. Parameter Settings for User Entity Instance: ram:addr_tab
+ 15. Parameter Settings for User Entity Instance: seven_seg_disp:display
+ 16. Parameter Settings for Inferred Entity Instance: lpm_divide:Mod0
+ 17. Parameter Settings for Inferred Entity Instance: lpm_divide:Div0
+ 18. Port Connectivity Checks: "seven_seg_disp:display"
+ 19. Port Connectivity Checks: "ram:addr_tab"
+ 20. Post-Synthesis Netlist Statistics for Top Partition
+ 21. Elapsed Time Per Partition
+ 22. Analysis & Synthesis Messages
+ 23. Analysis & Synthesis Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2022  Intel Corporation. All rights reserved.
+Your use of Intel Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Intel Program License 
+Subscription Agreement, the Intel Quartus Prime License Agreement,
+the Intel FPGA IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Intel and sold by Intel or its authorized distributors.  Please
+refer to the applicable agreement for further details, at
+https://fpgasoftware.intel.com/eula.
+
+
+
++----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                     ;
++------------------------------------+---------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Mon Oct 12 11:28:38 2026       ;
+; Quartus Prime Version              ; 21.1.1 Build 850 06/23/2022 SJ Lite Edition ;
+; Revision Name                      ; commutator                                  ;
+; Top-level Entity Name              ; commutator                                  ;
+; Family                             ; Cyclone IV E                                ;
+; Total logic elements               ; 259                                         ;
+;     Total combinational functions  ; 240                                         ;
+;     Dedicated logic registers      ; 114                                         ;
+; Total registers                    ; 114                                         ;
+; Total pins                         ; 21                                          ;
+; Total virtual pins                 ; 0                                           ;
+; Total memory bits                  ; 0                                           ;
+; Embedded Multiplier 9-bit elements ; 0                                           ;
+; Total PLLs                         ; 0                                           ;
++------------------------------------+---------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                              ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                           ; Setting            ; Default Value      ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                           ; EP4CE22F17C6       ;                    ;
+; Top-level entity name                                            ; commutator         ; commutator         ;
+; Family name                                                      ; Cyclone IV E       ; Cyclone V          ;
+; Use smart compilation                                            ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                      ; Off                ; Off                ;
+; Restructure Multiplexers                                         ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                ; Off                ;
+; Preserve fewer node names                                        ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable             ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto               ; Auto               ;
+; Safe State Machine                                               ; Off                ; Off                ;
+; Extract Verilog State Machines                                   ; On                 ; On                 ;
+; Extract VHDL State Machines                                      ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                 ; On                 ;
+; Parallel Synthesis                                               ; On                 ; On                 ;
+; DSP Block Balancing                                              ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                               ; On                 ; On                 ;
+; Power-Up Don't Care                                              ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                ; Off                ;
+; Remove Duplicate Registers                                       ; On                 ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                ; Off                ;
+; Ignore SOFT Buffers                                              ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                ; Off                ;
+; Optimization Technique                                           ; Balanced           ; Balanced           ;
+; Carry Chain Length                                               ; 70                 ; 70                 ;
+; Auto Carry Chains                                                ; On                 ; On                 ;
+; Auto Open-Drain Pins                                             ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                ; Off                ;
+; Auto ROM Replacement                                             ; On                 ; On                 ;
+; Auto RAM Replacement                                             ; On                 ; On                 ;
+; Auto DSP Block Replacement                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                 ; On                 ;
+; Strict RAM Replacement                                           ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                ; Off                ;
+; Auto RAM Block Balancing                                         ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                ; Off                ;
+; Auto Resource Sharing                                            ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                ; Off                ;
+; Timing-Driven Synthesis                                          ; On                 ; On                 ;
+; Report Parameter Settings                                        ; On                 ; On                 ;
+; Report Source Assignments                                        ; On                 ; On                 ;
+; Report Connectivity Checks                                       ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                ; Off                ;
+; Synchronization Register Chain Length                            ; 2                  ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation ; Normal compilation ;
+; HDL message level                                                ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                ; 100                ;
+; Clock MUX Protection                                             ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                ; Off                ;
+; Block Design Naming                                              ; Auto               ; Auto               ;
+; SDC constraint protection                                        ; Off                ; Off                ;
+; Synthesis Effort                                                 ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                 ; On                 ;
++------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 8           ;
+; Maximum allowed            ; 4           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 4           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processors 2-4         ;   0.0%      ;
++----------------------------+-------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                      ;
++-------------------------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path                ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                   ; Library ;
++-------------------------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------+---------+
+; ../seven_seg_disp.sv                            ; yes             ; User SystemVerilog HDL File  ; C:/mk/FPGA_prac/task_1_commutator/seven_seg_disp.sv                            ;         ;
+; ../ram.sv                                       ; yes             ; User SystemVerilog HDL File  ; C:/mk/FPGA_prac/task_1_commutator/ram.sv                                       ;         ;
+; ../commutator.sv                                ; yes             ; User SystemVerilog HDL File  ; C:/mk/FPGA_prac/task_1_commutator/commutator.sv                                ;         ;
+; ../key_handler.sv                               ; yes             ; User SystemVerilog HDL File  ; C:/mk/FPGA_prac/task_1_commutator/key_handler.sv                               ;         ;
+; /mk/fpga_prac/task_1_commutator/data/config.mem ; yes             ; Auto-Found Unspecified File  ; /mk/fpga_prac/task_1_commutator/data/config.mem                                ;         ;
+; lpm_divide.tdf                                  ; yes             ; Megafunction                 ; c:/intelfpga_lite/21.1/quartus/libraries/megafunctions/lpm_divide.tdf          ;         ;
+; abs_divider.inc                                 ; yes             ; Megafunction                 ; c:/intelfpga_lite/21.1/quartus/libraries/megafunctions/abs_divider.inc         ;         ;
+; sign_div_unsign.inc                             ; yes             ; Megafunction                 ; c:/intelfpga_lite/21.1/quartus/libraries/megafunctions/sign_div_unsign.inc     ;         ;
+; aglobal211.inc                                  ; yes             ; Megafunction                 ; c:/intelfpga_lite/21.1/quartus/libraries/megafunctions/aglobal211.inc          ;         ;
+; db/lpm_divide_j9m.tdf                           ; yes             ; Auto-Generated Megafunction  ; C:/mk/FPGA_prac/task_1_commutator/De0_nano_sintesis/db/lpm_divide_j9m.tdf      ;         ;
+; db/sign_div_unsign_8kh.tdf                      ; yes             ; Auto-Generated Megafunction  ; C:/mk/FPGA_prac/task_1_commutator/De0_nano_sintesis/db/sign_div_unsign_8kh.tdf ;         ;
+; db/alt_u_div_44f.tdf                            ; yes             ; Auto-Generated Megafunction  ; C:/mk/FPGA_prac/task_1_commutator/De0_nano_sintesis/db/alt_u_div_44f.tdf       ;         ;
+; db/add_sub_7pc.tdf                              ; yes             ; Auto-Generated Megafunction  ; C:/mk/FPGA_prac/task_1_commutator/De0_nano_sintesis/db/add_sub_7pc.tdf         ;         ;
+; db/add_sub_8pc.tdf                              ; yes             ; Auto-Generated Megafunction  ; C:/mk/FPGA_prac/task_1_commutator/De0_nano_sintesis/db/add_sub_8pc.tdf         ;         ;
+; db/lpm_divide_ghm.tdf                           ; yes             ; Auto-Generated Megafunction  ; C:/mk/FPGA_prac/task_1_commutator/De0_nano_sintesis/db/lpm_divide_ghm.tdf      ;         ;
++-------------------------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------+---------+
+
+
++---------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary             ;
++---------------------------------------------+-----------+
+; Resource                                    ; Usage     ;
++---------------------------------------------+-----------+
+; Estimated Total logic elements              ; 259       ;
+;                                             ;           ;
+; Total combinational functions               ; 240       ;
+; Logic element usage by number of LUT inputs ;           ;
+;     -- 4 input functions                    ; 92        ;
+;     -- 3 input functions                    ; 23        ;
+;     -- <=2 input functions                  ; 125       ;
+;                                             ;           ;
+; Logic elements by mode                      ;           ;
+;     -- normal mode                          ; 170       ;
+;     -- arithmetic mode                      ; 70        ;
+;                                             ;           ;
+; Total registers                             ; 114       ;
+;     -- Dedicated logic registers            ; 114       ;
+;     -- I/O registers                        ; 0         ;
+;                                             ;           ;
+; I/O pins                                    ; 21        ;
+;                                             ;           ;
+; Embedded Multiplier 9-bit elements          ; 0         ;
+;                                             ;           ;
+; Maximum fan-out node                        ; clk~input ;
+; Maximum fan-out                             ; 114       ;
+; Total fan-out                               ; 1058      ;
+; Average fan-out                             ; 2.67      ;
++---------------------------------------------+-----------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                  ;
++----------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+; Compilation Hierarchy Node             ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                         ; Entity Name         ; Library Name ;
++----------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+; |commutator                            ; 240 (55)            ; 114 (13)                  ; 0           ; 0            ; 0       ; 0         ; 21   ; 0            ; |commutator                                                                                                 ; commutator          ; work         ;
+;    |key_handler:buttons|               ; 66 (66)             ; 48 (48)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |commutator|key_handler:buttons                                                                             ; key_handler         ; work         ;
+;    |lpm_divide:Div0|                   ; 12 (0)              ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |commutator|lpm_divide:Div0                                                                                 ; lpm_divide          ; work         ;
+;       |lpm_divide_ghm:auto_generated|  ; 12 (0)              ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |commutator|lpm_divide:Div0|lpm_divide_ghm:auto_generated                                                   ; lpm_divide_ghm      ; work         ;
+;          |sign_div_unsign_8kh:divider| ; 12 (0)              ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |commutator|lpm_divide:Div0|lpm_divide_ghm:auto_generated|sign_div_unsign_8kh:divider                       ; sign_div_unsign_8kh ; work         ;
+;             |alt_u_div_44f:divider|    ; 12 (12)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |commutator|lpm_divide:Div0|lpm_divide_ghm:auto_generated|sign_div_unsign_8kh:divider|alt_u_div_44f:divider ; alt_u_div_44f       ; work         ;
+;    |lpm_divide:Mod0|                   ; 20 (0)              ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |commutator|lpm_divide:Mod0                                                                                 ; lpm_divide          ; work         ;
+;       |lpm_divide_j9m:auto_generated|  ; 20 (0)              ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |commutator|lpm_divide:Mod0|lpm_divide_j9m:auto_generated                                                   ; lpm_divide_j9m      ; work         ;
+;          |sign_div_unsign_8kh:divider| ; 20 (0)              ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |commutator|lpm_divide:Mod0|lpm_divide_j9m:auto_generated|sign_div_unsign_8kh:divider                       ; sign_div_unsign_8kh ; work         ;
+;             |alt_u_div_44f:divider|    ; 20 (20)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |commutator|lpm_divide:Mod0|lpm_divide_j9m:auto_generated|sign_div_unsign_8kh:divider|alt_u_div_44f:divider ; alt_u_div_44f       ; work         ;
+;    |ram:addr_tab|                      ; 22 (22)             ; 21 (21)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |commutator|ram:addr_tab                                                                                    ; ram                 ; work         ;
+;    |seven_seg_disp:display|            ; 65 (65)             ; 32 (32)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |commutator|seven_seg_disp:display                                                                          ; seven_seg_disp      ; work         ;
++----------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+-------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++---------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                              ;
++----------------------------------------+----------------------------------------+
+; Register name                          ; Reason for Removal                     ;
++----------------------------------------+----------------------------------------+
+; seven_seg_disp:display|r_number[3,6,7] ; Stuck at GND due to stuck port data_in ;
+; ram:addr_tab|ram[3][0]                 ; Lost fanout                            ;
+; ram:addr_tab|ram[3][1]                 ; Lost fanout                            ;
+; ram:addr_tab|ram[3][2]                 ; Lost fanout                            ;
+; seven_seg_disp:display|r_number[14,15] ; Stuck at GND due to stuck port data_in ;
+; Total Number of Removed Registers = 8  ;                                        ;
++----------------------------------------+----------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                                                             ;
++------------------------------------+---------------------------+------------------------------------------------------------------------+
+; Register name                      ; Reason for Removal        ; Registers Removed due to This Register                                 ;
++------------------------------------+---------------------------+------------------------------------------------------------------------+
+; seven_seg_disp:display|r_number[7] ; Stuck at GND              ; seven_seg_disp:display|r_number[6], seven_seg_disp:display|r_number[3] ;
+;                                    ; due to stuck port data_in ;                                                                        ;
++------------------------------------+---------------------------+------------------------------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 114   ;
+; Number of registers using Synchronous Clear  ; 50    ;
+; Number of registers using Synchronous Load   ; 1     ;
+; Number of registers using Asynchronous Clear ; 32    ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 40    ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                 ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                       ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------+
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |commutator|hop_reg_w[2]                         ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |commutator|ram:addr_tab|ram[0][2]               ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |commutator|ram:addr_tab|ram[1][2]               ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |commutator|ram:addr_tab|ram[2][0]               ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |commutator|ram:addr_tab|ram[3][2]               ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |commutator|ram:addr_tab|ram[4][0]               ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |commutator|ram:addr_tab|ram[5][0]               ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |commutator|ram:addr_tab|ram[6][0]               ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |commutator|ram:addr_tab|ram[7][0]               ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; Yes        ; |commutator|dst_reg[0]                           ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |commutator|ram_addr[1]                          ;
+; 4:1                ; 20 bits   ; 40 LEs        ; 20 LEs               ; 20 LEs                 ; Yes        ; |commutator|key_handler:buttons|key_count[0][11] ;
+; 4:1                ; 20 bits   ; 40 LEs        ; 20 LEs               ; 20 LEs                 ; Yes        ; |commutator|key_handler:buttons|key_count[1][7]  ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |commutator|seven_seg_disp:display|Mux1          ;
+; 9:1                ; 3 bits    ; 18 LEs        ; 18 LEs               ; 0 LEs                  ; No         ; |commutator|ram:addr_tab|data_out[1]             ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------------------+
+
+
++----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: Top-level Entity: |commutator ;
++-----------------+---------+------------------------------------------------+
+; Parameter Name  ; Value   ; Type                                           ;
++-----------------+---------+------------------------------------------------+
+; CLK_MHZ         ; 50      ; Signed Integer                                 ;
+; DEBOUNCE_CYCLES ; 1000000 ; Signed Integer                                 ;
++-----------------+---------+------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: key_handler:buttons ;
++-----------------+---------+--------------------------------------+
+; Parameter Name  ; Value   ; Type                                 ;
++-----------------+---------+--------------------------------------+
+; KEY_NUM         ; 2       ; Signed Integer                       ;
+; DEBOUNCE_CYCLES ; 1000000 ; Signed Integer                       ;
+; ACTIVE_LOW      ; 0       ; Signed Integer                       ;
++-----------------+---------+--------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: ram:addr_tab ;
++----------------+-------+----------------------------------+
+; Parameter Name ; Value ; Type                             ;
++----------------+-------+----------------------------------+
+; ADDR_WIDTH     ; 3     ; Signed Integer                   ;
++----------------+-------+----------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: seven_seg_disp:display ;
++----------------+-------+--------------------------------------------+
+; Parameter Name ; Value ; Type                                       ;
++----------------+-------+--------------------------------------------+
+; w_digit        ; 4     ; Signed Integer                             ;
+; clk_mhz        ; 50    ; Signed Integer                             ;
+; update_hz      ; 120   ; Signed Integer                             ;
++----------------+-------+--------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Mod0 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 5              ; Untyped                ;
+; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_j9m ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: lpm_divide:Div0 ;
++------------------------+----------------+------------------------+
+; Parameter Name         ; Value          ; Type                   ;
++------------------------+----------------+------------------------+
+; LPM_WIDTHN             ; 5              ; Untyped                ;
+; LPM_WIDTHD             ; 4              ; Untyped                ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                ;
+; LPM_PIPELINE           ; 0              ; Untyped                ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                ;
+; CBXI_PARAMETER         ; lpm_divide_ghm ; Untyped                ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY             ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY           ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE           ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE         ;
++------------------------+----------------+------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------+
+; Port Connectivity Checks: "seven_seg_disp:display" ;
++--------------+-------+----------+------------------+
+; Port         ; Type  ; Severity ; Details          ;
++--------------+-------+----------+------------------+
+; number[7..6] ; Input ; Info     ; Stuck at GND     ;
+; number[3]    ; Input ; Info     ; Stuck at GND     ;
+; dots         ; Input ; Info     ; Stuck at GND     ;
++--------------+-------+----------+------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "ram:addr_tab"                                                                           ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; Port     ; Type   ; Severity ; Details                                                                             ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+; loopback ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
+; valid    ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 21                          ;
+; cycloneiii_ff         ; 114                         ;
+;     CLR               ; 21                          ;
+;     ENA               ; 24                          ;
+;     ENA CLR           ; 11                          ;
+;     ENA SCLR          ; 5                           ;
+;     SCLR              ; 44                          ;
+;     SCLR SLD          ; 1                           ;
+;     plain             ; 8                           ;
+; cycloneiii_lcell_comb ; 246                         ;
+;     arith             ; 70                          ;
+;         2 data inputs ; 62                          ;
+;         3 data inputs ; 8                           ;
+;     normal            ; 176                         ;
+;         0 data inputs ; 6                           ;
+;         1 data inputs ; 8                           ;
+;         2 data inputs ; 55                          ;
+;         3 data inputs ; 15                          ;
+;         4 data inputs ; 92                          ;
+;                       ;                             ;
+; Max LUT depth         ; 5.00                        ;
+; Average LUT depth     ; 3.16                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:01     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 21.1.1 Build 850 06/23/2022 SJ Lite Edition
+    Info: Processing started: Mon Oct 12 11:28:28 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off commutator -c commutator
+Warning (125096): Overriding device family setting Cyclone V -- part EP4CE22F17C6 belongs to device family Cyclone IV E
+    Info (125063): set_global_assignment -name FAMILY "Cyclone V"
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 4 of the 4 processors detected
+Warning (10335): Unrecognized synthesis attribute "async_reg" at ../top.sv(21) File: C:/mk/FPGA_prac/task_1_commutator/top.sv Line: 21
+Warning (10335): Unrecognized synthesis attribute "async_reg" at ../top.sv(30) File: C:/mk/FPGA_prac/task_1_commutator/top.sv Line: 30
+Info (12021): Found 1 design units, including 1 entities, in source file /mk/fpga_prac/task_1_commutator/top.sv
+    Info (12023): Found entity 1: top File: C:/mk/FPGA_prac/task_1_commutator/top.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file /mk/fpga_prac/task_1_commutator/seven_seg_disp.sv
+    Info (12023): Found entity 1: seven_seg_disp File: C:/mk/FPGA_prac/task_1_commutator/seven_seg_disp.sv Line: 5
+Info (12021): Found 1 design units, including 1 entities, in source file /mk/fpga_prac/task_1_commutator/ram.sv
+    Info (12023): Found entity 1: ram File: C:/mk/FPGA_prac/task_1_commutator/ram.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file /mk/fpga_prac/task_1_commutator/commutator.sv
+    Info (12023): Found entity 1: commutator File: C:/mk/FPGA_prac/task_1_commutator/commutator.sv Line: 1
+Warning (10335): Unrecognized synthesis attribute "async_reg" at ../key_handler.sv(22) File: C:/mk/FPGA_prac/task_1_commutator/key_handler.sv Line: 22
+Info (12021): Found 1 design units, including 1 entities, in source file /mk/fpga_prac/task_1_commutator/key_handler.sv
+    Info (12023): Found entity 1: key_handler File: C:/mk/FPGA_prac/task_1_commutator/key_handler.sv Line: 1
+Info (12127): Elaborating entity "commutator" for the top level hierarchy
+Warning (10230): Verilog HDL assignment warning at commutator.sv(110): truncated value with size 32 to match size of target (2) File: C:/mk/FPGA_prac/task_1_commutator/commutator.sv Line: 110
+Warning (10270): Verilog HDL Case Statement warning at commutator.sv(93): incomplete case statement has no default case item File: C:/mk/FPGA_prac/task_1_commutator/commutator.sv Line: 93
+Warning (10230): Verilog HDL assignment warning at commutator.sv(134): truncated value with size 32 to match size of target (4) File: C:/mk/FPGA_prac/task_1_commutator/commutator.sv Line: 134
+Warning (10230): Verilog HDL assignment warning at commutator.sv(135): truncated value with size 32 to match size of target (4) File: C:/mk/FPGA_prac/task_1_commutator/commutator.sv Line: 135
+Warning (10034): Output port "data_out" at commutator.sv(11) has no driver File: C:/mk/FPGA_prac/task_1_commutator/commutator.sv Line: 11
+Info (12128): Elaborating entity "key_handler" for hierarchy "key_handler:buttons" File: C:/mk/FPGA_prac/task_1_commutator/commutator.sv Line: 48
+Info (12128): Elaborating entity "ram" for hierarchy "ram:addr_tab" File: C:/mk/FPGA_prac/task_1_commutator/commutator.sv Line: 59
+Warning (10230): Verilog HDL assignment warning at config.mem(1): truncated value with size 4 to match size of target (3) File: C:/mk/FPGA_prac/task_1_commutator/data/config.mem Line: 1
+Info (12128): Elaborating entity "seven_seg_disp" for hierarchy "seven_seg_disp:display" File: C:/mk/FPGA_prac/task_1_commutator/commutator.sv Line: 161
+Warning (10230): Verilog HDL assignment warning at seven_seg_disp.sv(27): truncated value with size 32 to match size of target (8) File: C:/mk/FPGA_prac/task_1_commutator/seven_seg_disp.sv Line: 27
+Warning (10230): Verilog HDL assignment warning at seven_seg_disp.sv(28): truncated value with size 32 to match size of target (8) File: C:/mk/FPGA_prac/task_1_commutator/seven_seg_disp.sv Line: 28
+Warning (10230): Verilog HDL assignment warning at seven_seg_disp.sv(29): truncated value with size 32 to match size of target (8) File: C:/mk/FPGA_prac/task_1_commutator/seven_seg_disp.sv Line: 29
+Warning (10230): Verilog HDL assignment warning at seven_seg_disp.sv(30): truncated value with size 32 to match size of target (8) File: C:/mk/FPGA_prac/task_1_commutator/seven_seg_disp.sv Line: 30
+Warning (10230): Verilog HDL assignment warning at seven_seg_disp.sv(31): truncated value with size 32 to match size of target (8) File: C:/mk/FPGA_prac/task_1_commutator/seven_seg_disp.sv Line: 31
+Warning (10230): Verilog HDL assignment warning at seven_seg_disp.sv(32): truncated value with size 32 to match size of target (8) File: C:/mk/FPGA_prac/task_1_commutator/seven_seg_disp.sv Line: 32
+Warning (10230): Verilog HDL assignment warning at seven_seg_disp.sv(33): truncated value with size 32 to match size of target (8) File: C:/mk/FPGA_prac/task_1_commutator/seven_seg_disp.sv Line: 33
+Warning (10230): Verilog HDL assignment warning at seven_seg_disp.sv(34): truncated value with size 32 to match size of target (8) File: C:/mk/FPGA_prac/task_1_commutator/seven_seg_disp.sv Line: 34
+Warning (10230): Verilog HDL assignment warning at seven_seg_disp.sv(35): truncated value with size 32 to match size of target (8) File: C:/mk/FPGA_prac/task_1_commutator/seven_seg_disp.sv Line: 35
+Warning (10230): Verilog HDL assignment warning at seven_seg_disp.sv(36): truncated value with size 32 to match size of target (8) File: C:/mk/FPGA_prac/task_1_commutator/seven_seg_disp.sv Line: 36
+Warning (10230): Verilog HDL assignment warning at seven_seg_disp.sv(37): truncated value with size 32 to match size of target (8) File: C:/mk/FPGA_prac/task_1_commutator/seven_seg_disp.sv Line: 37
+Warning (10230): Verilog HDL assignment warning at seven_seg_disp.sv(38): truncated value with size 32 to match size of target (8) File: C:/mk/FPGA_prac/task_1_commutator/seven_seg_disp.sv Line: 38
+Warning (10230): Verilog HDL assignment warning at seven_seg_disp.sv(39): truncated value with size 32 to match size of target (8) File: C:/mk/FPGA_prac/task_1_commutator/seven_seg_disp.sv Line: 39
+Warning (10230): Verilog HDL assignment warning at seven_seg_disp.sv(40): truncated value with size 32 to match size of target (8) File: C:/mk/FPGA_prac/task_1_commutator/seven_seg_disp.sv Line: 40
+Warning (10230): Verilog HDL assignment warning at seven_seg_disp.sv(41): truncated value with size 32 to match size of target (8) File: C:/mk/FPGA_prac/task_1_commutator/seven_seg_disp.sv Line: 41
+Warning (10230): Verilog HDL assignment warning at seven_seg_disp.sv(42): truncated value with size 32 to match size of target (8) File: C:/mk/FPGA_prac/task_1_commutator/seven_seg_disp.sv Line: 42
+Info (278001): Inferred 2 megafunctions from design logic
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Mod0" File: C:/mk/FPGA_prac/task_1_commutator/commutator.sv Line: 135
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "Div0" File: C:/mk/FPGA_prac/task_1_commutator/commutator.sv Line: 134
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Mod0" File: C:/mk/FPGA_prac/task_1_commutator/commutator.sv Line: 135
+Info (12133): Instantiated megafunction "lpm_divide:Mod0" with the following parameter: File: C:/mk/FPGA_prac/task_1_commutator/commutator.sv Line: 135
+    Info (12134): Parameter "LPM_WIDTHN" = "5"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_j9m.tdf
+    Info (12023): Found entity 1: lpm_divide_j9m File: C:/mk/FPGA_prac/task_1_commutator/De0_nano_sintesis/db/lpm_divide_j9m.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_8kh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_8kh File: C:/mk/FPGA_prac/task_1_commutator/De0_nano_sintesis/db/sign_div_unsign_8kh.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_44f.tdf
+    Info (12023): Found entity 1: alt_u_div_44f File: C:/mk/FPGA_prac/task_1_commutator/De0_nano_sintesis/db/alt_u_div_44f.tdf Line: 27
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_7pc.tdf
+    Info (12023): Found entity 1: add_sub_7pc File: C:/mk/FPGA_prac/task_1_commutator/De0_nano_sintesis/db/add_sub_7pc.tdf Line: 23
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_8pc.tdf
+    Info (12023): Found entity 1: add_sub_8pc File: C:/mk/FPGA_prac/task_1_commutator/De0_nano_sintesis/db/add_sub_8pc.tdf Line: 23
+Info (12130): Elaborated megafunction instantiation "lpm_divide:Div0" File: C:/mk/FPGA_prac/task_1_commutator/commutator.sv Line: 134
+Info (12133): Instantiated megafunction "lpm_divide:Div0" with the following parameter: File: C:/mk/FPGA_prac/task_1_commutator/commutator.sv Line: 134
+    Info (12134): Parameter "LPM_WIDTHN" = "5"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_ghm.tdf
+    Info (12023): Found entity 1: lpm_divide_ghm File: C:/mk/FPGA_prac/task_1_commutator/De0_nano_sintesis/db/lpm_divide_ghm.tdf Line: 25
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "data_out" is stuck at GND File: C:/mk/FPGA_prac/task_1_commutator/commutator.sv Line: 11
+    Warning (13410): Pin "abcdefgh[0]" is stuck at VCC File: C:/mk/FPGA_prac/task_1_commutator/commutator.sv Line: 12
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 3 registers lost all their fanouts during netlist optimizations.
+Info (144001): Generated suppressed messages file C:/mk/FPGA_prac/task_1_commutator/De0_nano_sintesis/commutator.map.smsg
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 1 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "data_in" File: C:/mk/FPGA_prac/task_1_commutator/commutator.sv Line: 9
+Info (21057): Implemented 283 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 8 input pins
+    Info (21059): Implemented 13 output pins
+    Info (21061): Implemented 262 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 32 warnings
+    Info: Peak virtual memory: 4800 megabytes
+    Info: Processing ended: Mon Oct 12 11:28:38 2026
+    Info: Elapsed time: 00:00:10
+    Info: Total CPU time (on all processors): 00:00:22
+
+
++------------------------------------------+
+; Analysis & Synthesis Suppressed Messages ;
++------------------------------------------+
+The suppressed messages can be found in C:/mk/FPGA_prac/task_1_commutator/De0_nano_sintesis/commutator.map.smsg.
+
+

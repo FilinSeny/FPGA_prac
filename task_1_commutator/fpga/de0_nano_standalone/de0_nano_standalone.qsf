@@ -1,0 +1,56 @@
+# DE0-Nano Cyclone IV. Common assignments for master and slave revisions.
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE22F17C6
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_WEAK_PULLUP "AS INPUT TRI-STATED"
+set_global_assignment -name CYCLONEII_RESERVE_NCEO_AFTER_CONFIGURATION "USE AS REGULAR IO"
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to *
+set_global_assignment -name MISC_FILE ../../data/config.mem
+set_location_assignment PIN_R8 -to CLOCK_50
+set_location_assignment PIN_J15 -to KEY[0]
+set_location_assignment PIN_E1 -to KEY[1]
+set_location_assignment PIN_M1 -to SW[0]
+set_location_assignment PIN_T8 -to SW[1]
+set_location_assignment PIN_B9 -to SW[2]
+set_location_assignment PIN_M15 -to SW[3]
+set_location_assignment PIN_A15 -to LED[0]
+set_location_assignment PIN_A13 -to LED[1]
+set_location_assignment PIN_B13 -to LED[2]
+set_location_assignment PIN_A11 -to LED[3]
+set_location_assignment PIN_D1 -to LED[4]
+set_location_assignment PIN_F3 -to LED[5]
+set_location_assignment PIN_B1 -to LED[6]
+set_location_assignment PIN_L3 -to LED[7]
+set_location_assignment PIN_D3 -to SEG[0]
+set_location_assignment PIN_C3 -to SEG[1]
+set_location_assignment PIN_A2 -to SEG[2]
+set_location_assignment PIN_A3 -to SEG[3]
+set_location_assignment PIN_B3 -to SEG[4]
+set_location_assignment PIN_B4 -to SEG[5]
+set_location_assignment PIN_A4 -to SEG[6]
+set_location_assignment PIN_B5 -to SEG[7]
+set_location_assignment PIN_A5 -to DIG[0]
+set_location_assignment PIN_D5 -to DIG[1]
+set_location_assignment PIN_B6 -to DIG[2]
+set_location_assignment PIN_A6 -to DIG[3]
+set_location_assignment PIN_T15 -to DATA_OUT[0]
+set_location_assignment PIN_T14 -to DATA_OUT[1]
+set_location_assignment PIN_T13 -to DATA_OUT[2]
+set_location_assignment PIN_R13 -to DATA_IN[0]
+set_location_assignment PIN_T12 -to DATA_IN[1]
+set_location_assignment PIN_R12 -to DATA_IN[2]
+set_global_assignment -name TOP_LEVEL_ENTITY de0_nano_standalone
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY ../../build/de0_nano_standalone
+set_global_assignment -name SDC_FILE de0_nano_standalone.sdc
+set_parameter -name CONFIG_FILE "\"../../data/config.mem\""
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/de0_nano_standalone.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/seven_seg_disp.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/external_seven_seg_adapter.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/commutator.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/ram.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/key_handler.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/txrx.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/pac_maker.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/receiver.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/transmitter.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/fifo.sv

@@ -1,0 +1,18 @@
+Active Quartus sources/SDC/QPF revision targets: all present
+QSF pin assignments: no duplicate FPGA pins
+Tcl execution with mock API only (not real STA):
+fpga/omdazz/commutator_slave.qsf
+fpga/omdazz/common.qsf
+fpga/omdazz/commutator_master.qsf
+fpga/omdazz/master.sdc
+fpga/omdazz/link_io.sdc
+fpga/omdazz/slave.sdc
+fpga/de0_nano/commutator_slave.qsf
+fpga/de0_nano/common.qsf
+fpga/de0_nano/commutator_master.qsf
+fpga/de0_nano/master.sdc
+fpga/de0_nano/link_io.sdc
+fpga/de0_nano/slave.sdc
+fpga/omdazz_standalone/commutator.qsf
+16/16 board/role/enable combinations elaborate in Icarus
+Quartus/Fitter/STA: NOT RUN

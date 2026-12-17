@@ -1,0 +1,5 @@
+20/20 default simulation runs PASS
+20/23 full audit; three legacy behavior mismatches preserved
+16/16 board x role x divider enable x short-filter enable combinations elaborate
+Active QPF/QSF/SDC paths verified; Tcl checked with mock commands only
+Quartus/Fitter/STA and boards: NOT TESTED

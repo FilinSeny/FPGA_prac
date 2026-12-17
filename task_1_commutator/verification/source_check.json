@@ -1,0 +1,39 @@
+{
+  "unchanged_original_sv": [
+    "commutator.sv",
+    "fifo.sv",
+    "key_handler.sv",
+    "mem_tab.sv",
+    "old_commutator.sv",
+    "pac_maker.sv",
+    "ram.sv",
+    "receiver.sv",
+    "tb_one_top_manual.sv",
+    "tb_ram.sv",
+    "tb_receiver.sv",
+    "tb_top_ram.sv",
+    "tb_transmitter.sv",
+    "tb_two_tops.sv",
+    "tb_two_tops_fsm.sv",
+    "tb_tx_rx.sv",
+    "tb_txrx_single.sv",
+    "tb_txrx_source_relay.sv",
+    "testbanch_mem.sv",
+    "testbanch_mem_top.sv",
+    "top.sv",
+    "transmitter.sv",
+    "txrx.sv"
+  ],
+  "changed_original_sv": {
+    "seven_seg_disp.sv": "modified",
+    "wrapper.sv": "modified"
+  },
+  "new_modules": [
+    "clock_divider.sv",
+    "network_clock.sv",
+    "network_top.sv",
+    "de0_nano_top.sv"
+  ],
+  "board_pin_check": "35 assigned ports, no duplicate balls, all table pins matched Terasic manual (R8 oscillator from board schematic)",
+  "quartus_ran": false
+}

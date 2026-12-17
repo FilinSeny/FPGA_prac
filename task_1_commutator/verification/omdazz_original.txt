@@ -1,0 +1,6 @@
+Compared against original uploaded FPGA_prac-main.zip.
+PASS: seven_seg_disp.sv identical to original (LF-normalized).
+PASS: top.sv identical except CONFIG_FILE parameter and forwarding.
+PASS: original OMDAZZ CLK/RESET/KEY/SW/LED/SEG/DIG pin assignments restored.
+OMDAZZ_sintesis/commutator.qsf: only source paths, config override, unused absent-port assignments and explicit packet pins adapted.
+No hardware fault identified by this comparison.

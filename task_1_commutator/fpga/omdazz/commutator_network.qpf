@@ -1,0 +1,3 @@
+QUARTUS_VERSION = "21.1"
+PROJECT_REVISION = "commutator_master"
+PROJECT_REVISION = "commutator_slave"

@@ -1,0 +1,3 @@
+source common.qsf
+set_parameter -name CLOCK_MASTER 1
+set_global_assignment -name SDC_FILE master.sdc

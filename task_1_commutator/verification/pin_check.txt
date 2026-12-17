@@ -1,0 +1,4 @@
+PASS: checker rejects supplied omdazz_bringup.pin with 22 unassigned/mismatched ports.
+PASS: checker accepts generated positive fixture with 22 matching assigned ports.
+PASS: revision common.qsf source parsing resolves NET_CLK_IN=24.
+No actual Quartus build performed.

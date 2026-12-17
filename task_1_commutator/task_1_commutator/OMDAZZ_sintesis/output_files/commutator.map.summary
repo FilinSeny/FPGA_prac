@@ -1,0 +1,14 @@
+Analysis & Synthesis Status : Successful - Mon Nov 23 09:29:50 2026
+Quartus Prime Version : 21.1.1 Build 850 06/23/2022 SJ Lite Edition
+Revision Name : commutator
+Top-level Entity Name : wrapper
+Family : Cyclone IV E
+Total logic elements : 631
+    Total combinational functions : 552
+    Dedicated logic registers : 317
+Total registers : 317
+Total pins : 29
+Total virtual pins : 0
+Total memory bits : 648
+Embedded Multiplier 9-bit elements : 0
+Total PLLs : 0

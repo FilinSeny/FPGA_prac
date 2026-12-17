@@ -1,0 +1,6 @@
+QSF whitelist/literal import validation PASS
+Nested imports restricted to source <filename>.qsf
+No general Tcl expressions or clock_settings.tcl imports remain in QSF
+Project-directory Tcl smoke check: four revisions PASS
+SDC still sources clock_settings.tcl for wrapper timing defaults
+Actual Quartus parser/compiler: NOT RUN

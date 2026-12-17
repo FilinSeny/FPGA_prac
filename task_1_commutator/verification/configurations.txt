@@ -1,0 +1,5 @@
+Icarus elaboration: master/slave x CLOCK_DIVIDE={1,2,5,10,25,50}: 12/12 OK
+Tcl execution with mock Quartus/SDC commands: all 6 supported configurations OK
+Pin/source check: 35 ports assigned, no duplicate balls, all sources present
+Quartus synthesis, fitter and STA: NOT RUN (not installed)
+Hardware: NOT TESTED

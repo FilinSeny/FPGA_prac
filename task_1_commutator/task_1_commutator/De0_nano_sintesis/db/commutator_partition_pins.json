@@ -1,0 +1,81 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "abcdefgh[1]",
+					"strict" : false
+				},
+				{
+					"name" : "abcdefgh[2]",
+					"strict" : false
+				},
+				{
+					"name" : "abcdefgh[3]",
+					"strict" : false
+				},
+				{
+					"name" : "abcdefgh[4]",
+					"strict" : false
+				},
+				{
+					"name" : "abcdefgh[5]",
+					"strict" : false
+				},
+				{
+					"name" : "abcdefgh[6]",
+					"strict" : false
+				},
+				{
+					"name" : "abcdefgh[7]",
+					"strict" : false
+				},
+				{
+					"name" : "digit[0]",
+					"strict" : false
+				},
+				{
+					"name" : "digit[1]",
+					"strict" : false
+				},
+				{
+					"name" : "digit[2]",
+					"strict" : false
+				},
+				{
+					"name" : "digit[3]",
+					"strict" : false
+				},
+				{
+					"name" : "clk",
+					"strict" : false
+				},
+				{
+					"name" : "rst",
+					"strict" : false
+				},
+				{
+					"name" : "switch_reg[0]",
+					"strict" : false
+				},
+				{
+					"name" : "switch_reg[1]",
+					"strict" : false
+				},
+				{
+					"name" : "switch_reg[2]",
+					"strict" : false
+				},
+				{
+					"name" : "keys[0]",
+					"strict" : false
+				},
+				{
+					"name" : "keys[1]",
+					"strict" : false
+				}
+			]
+		}
+	]
+}

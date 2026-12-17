@@ -1,0 +1,4 @@
+# CLOCK_MASTER is fixed in the bitstream; no runtime clock switching.
+source [file join [file dirname [info script]] de0_common.qsf]
+set_parameter -name CLOCK_MASTER 1
+set_global_assignment -name SDC_FILE master.sdc

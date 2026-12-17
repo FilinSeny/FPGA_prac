@@ -4,17 +4,17 @@ set_global_assignment -name TOP_LEVEL_ENTITY top
 set_global_assignment -name ORIGINAL_QUARTUS_VERSION 21.1.1
 set_global_assignment -name PROJECT_CREATION_TIME_DATE "19:01:43  OCTOBER 10, 2026"
 set_global_assignment -name LAST_QUARTUS_VERSION "21.1.1 Lite Edition"
-set_global_assignment -name SYSTEMVERILOG_FILE ../top.sv
-set_global_assignment -name SYSTEMVERILOG_FILE ../seven_seg_disp.sv
-set_global_assignment -name SYSTEMVERILOG_FILE ../ram.sv
-set_global_assignment -name SYSTEMVERILOG_FILE ../commutator.sv
-set_global_assignment -name SYSTEMVERILOG_FILE ../key_handler.sv
-set_global_assignment -name SYSTEMVERILOG_FILE ../txrx.sv
-set_global_assignment -name SYSTEMVERILOG_FILE ../transmitter.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/seven_seg_disp.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/ram.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/commutator.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/key_handler.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/txrx.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/transmitter.sv
 set_global_assignment -name MISC_FILE ../data/config.mem
-set_global_assignment -name SYSTEMVERILOG_FILE ../receiver.sv
-set_global_assignment -name SYSTEMVERILOG_FILE ../pac_maker.sv
-set_global_assignment -name SYSTEMVERILOG_FILE ../fifo.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/receiver.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/pac_maker.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/fifo.sv
 
 set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
 set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
@@ -65,30 +65,9 @@ set_location_assignment PIN_135 -to DIG[1]
 set_location_assignment PIN_136 -to DIG[2]
 set_location_assignment PIN_137 -to DIG[3]
 
-set_location_assignment PIN_101 -to VGA_HSYNC
-set_location_assignment PIN_103 -to VGA_VSYNC
 
-set_location_assignment PIN_106 -to VGA_R
-set_location_assignment PIN_105 -to VGA_G
-set_location_assignment PIN_104 -to VGA_B
 
-set_location_assignment PIN_114 -to UART_TXD
-set_location_assignment PIN_115 -to UART_RXD
 
-set_location_assignment PIN_64 -to PSEUDO_GPIO_USING_SDRAM_PINS[0]
-set_location_assignment PIN_65 -to PSEUDO_GPIO_USING_SDRAM_PINS[1]
-set_location_assignment PIN_66 -to PSEUDO_GPIO_USING_SDRAM_PINS[2]
-set_location_assignment PIN_67 -to PSEUDO_GPIO_USING_SDRAM_PINS[3]
-set_location_assignment PIN_68 -to PSEUDO_GPIO_USING_SDRAM_PINS[4]
-set_location_assignment PIN_69 -to PSEUDO_GPIO_USING_SDRAM_PINS[5]
-set_location_assignment PIN_70 -to PSEUDO_GPIO_USING_SDRAM_PINS[6]
-set_location_assignment PIN_71 -to PSEUDO_GPIO_USING_SDRAM_PINS[7]
-set_location_assignment PIN_72 -to PSEUDO_GPIO_USING_SDRAM_PINS[8]
-set_location_assignment PIN_73 -to PSEUDO_GPIO_USING_SDRAM_PINS[9]
-set_location_assignment PIN_74 -to PSEUDO_GPIO_USING_SDRAM_PINS[10]
-set_location_assignment PIN_75 -to PSEUDO_GPIO_USING_SDRAM_PINS[11]
-set_location_assignment PIN_76 -to PSEUDO_GPIO_USING_SDRAM_PINS[12]
-set_location_assignment PIN_77 -to PSEUDO_GPIO_USING_SDRAM_PINS[13]
 
 # set_location_assignment PIN_110 -to BUZZER
 
@@ -106,17 +85,6 @@ set_location_assignment PIN_77 -to PSEUDO_GPIO_USING_SDRAM_PINS[13]
 # VSS
 # VDD
 # V0
-set_location_assignment PIN_141 -to LCD_RS
-set_location_assignment PIN_138 -to LCD_RW
-set_location_assignment PIN_143 -to LCD_E
-set_location_assignment PIN_142 -to LCD_D[0]
-set_location_assignment PIN_1 -to LCD_D[1]
-set_location_assignment PIN_144 -to LCD_D[2]
-set_location_assignment PIN_3 -to LCD_D[3]
-set_location_assignment PIN_2 -to LCD_D[4]
-set_location_assignment PIN_10 -to LCD_D[5]
-set_location_assignment PIN_7 -to LCD_D[6]
-set_location_assignment PIN_11 -to LCD_D[7]
 # CS1
 # CS2
 # RST
@@ -168,3 +136,10 @@ set_location_assignment PIN_11 -to LCD_D[7]
 # set_location_assignment PIN_44  -to SDRAM_D[15]
 
 set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Top
+set_location_assignment PIN_143 -to DATA_IN[0]
+set_location_assignment PIN_142 -to DATA_IN[1]
+set_location_assignment PIN_1 -to DATA_IN[2]
+set_location_assignment PIN_144 -to DATA_OUT[0]
+set_location_assignment PIN_3 -to DATA_OUT[1]
+set_location_assignment PIN_2 -to DATA_OUT[2]
+set_parameter -name CONFIG_FILE "\"../data/config.mem\""
